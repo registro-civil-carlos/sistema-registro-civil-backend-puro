@@ -14,6 +14,10 @@ COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
 # Copia el código del proyecto
 COPY . /var/www/html
 
+# Copia el archivo .htaccess y apache.conf
+COPY .htaccess /var/www/html/.htaccess
+COPY apache.conf /etc/apache2/sites-available/000-default.conf
+
 # Instala dependencias
 WORKDIR /var/www/html
 RUN composer install --optimize-autoloader --no-dev
