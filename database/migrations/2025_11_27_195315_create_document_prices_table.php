@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('document_prices', function (Blueprint $table) {
+            $table->id();
+            $table->string('document_type'); // nacimiento, matrimonio, defuncion, otros
+            $table->decimal('price', 8, 2); // precio en soles
+            $table->boolean('active')->default(true);
+            $table->timestamps();
+
+            $table->unique('document_type');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('document_prices');
+    }
+};
